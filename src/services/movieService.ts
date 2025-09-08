@@ -1,5 +1,12 @@
 import axios from 'axios';
-import type { MovieApiResponse } from '../types/movie';
+import type { Movie } from '../types/movie';
+
+interface MovieApiResponse {
+  results: Movie[];
+  total_pages: number;
+  page: number;
+  total_results: number;
+}
 
 const BASE_URL = 'https://api.themoviedb.org/3';
 const API_TOKEN = import.meta.env.VITE_TMDB_TOKEN;

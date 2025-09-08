@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import ReactPaginate from 'react-paginate';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import type { Movie } from '../../types/movie';
 import { fetchMovies } from '../../services/movieService';
 import SearchBar from '../SearchBar/SearchBar';
@@ -16,10 +16,11 @@ const App: React.FC = () => {
   const [page, setPage] = useState<number>(1);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, isError, isSuccess } = useQuery({
     queryKey: ['movies', searchQuery, page],
     queryFn: () => fetchMovies({ query: searchQuery, page }),
     enabled: !!searchQuery,
+    placeholderData: keepPreviousData,
   });
 
   const handleSearch = (query: string) => {
@@ -55,8 +56,8 @@ const App: React.FC = () => {
       <SearchBar onSubmit={handleSearch} />
       
       {isLoading && <Loader />}
-      {error && <ErrorMessage />}
-      {!isLoading && !error && movies.length > 0 && (
+      {isError && <ErrorMessage />}
+      {isSuccess && movies.length > 0 && (
         <>
           {totalPages > 1 && (
             <ReactPaginate
