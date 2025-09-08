@@ -16,7 +16,7 @@ const App: React.FC = () => {
   const [page, setPage] = useState<number>(1);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const { data, isLoading, error, isError, isSuccess } = useQuery({
+  const { data, isLoading, isError, isSuccess } = useQuery({
     queryKey: ['movies', searchQuery, page],
     queryFn: () => fetchMovies({ query: searchQuery, page }),
     enabled: !!searchQuery,
